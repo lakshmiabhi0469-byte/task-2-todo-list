@@ -1,0 +1,387 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10111a">
+    <title>TaskFlow | Productivity Workspace</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-shell">
+
+    <aside class="sidebar" id="sidebar">
+        <a href="#" class="brand">
+            <span class="brand-icon"><i data-lucide="check"></i></span>
+            <span>TaskFlow</span>
+        </a>
+
+        <div class="workspace-switcher">
+            <div class="workspace-avatar">L</div>
+            <div class="workspace-info">
+                <strong>My Workspace</strong>
+                <small>Personal account</small>
+            </div>
+            <span class="switch-arrow">⌄</span>
+        </div>
+
+        <div class="nav-group">
+            <span class="nav-heading">WORKSPACE</span>
+
+            <button class="nav-link active" data-view="all">
+                <i data-lucide="layout-dashboard"></i>
+                <span>Overview</span>
+            </button>
+
+            <button class="nav-link" data-view="today">
+                <i data-lucide="sun"></i>
+                <span>My Day</span>
+                <span class="nav-count" id="todayCount">0</span>
+            </button>
+
+            <button class="nav-link" data-view="upcoming">
+                <i data-lucide="calendar-days"></i>
+                <span>Upcoming</span>
+            </button>
+
+            <button class="nav-link" data-view="completed">
+                <i data-lucide="check-circle-2"></i>
+                <span>Completed</span>
+            </button>
+        </div>
+
+        <div class="nav-group">
+            <span class="nav-heading">PREFERENCES</span>
+
+            <button class="nav-link" id="sidebarSearch">
+                <i data-lucide="search"></i>
+                <span>Search tasks</span>
+                <kbd>⌘ K</kbd>
+            </button>
+
+            <button class="nav-link" id="sidebarNotifications">
+                <i data-lucide="bell"></i>
+                <span>Notifications</span>
+                <span class="nav-count" id="notificationCount">0</span>
+            </button>
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="focus-card">
+                <div class="focus-icon"><i data-lucide="zap"></i></div>
+                <strong>Stay focused</strong>
+                <p>Progress is made one task at a time. Keep moving forward.</p>
+            </div>
+
+            <div class="user-profile">
+                <div class="user-avatar">L</div>
+                <div class="user-info">
+                    <strong>My Profile</strong>
+                    <small>Personal workspace</small>
+                </div>
+                <button class="profile-menu" aria-label="Profile menu">···</button>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-area">
+
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="menu-button" id="menuToggle" aria-label="Toggle navigation">
+                    <i data-lucide="menu"></i>
+                </button>
+                <span>Workspace</span>
+                <i data-lucide="chevron-right"></i>
+                <strong id="breadcrumb">Overview</strong>
+            </div>
+
+            <div class="topbar-right">
+                <div class="live-date" id="currentDate"></div>
+                <button class="top-icon" id="notificationButton" aria-label="Notifications">
+                    <i data-lucide="bell"></i>
+                    <span class="notification-dot" id="notificationDot"></span>
+                </button>
+                <div class="top-user">L</div>
+            </div>
+        </header>
+
+        <div class="page-content">
+
+            <section class="welcome-section">
+                <div>
+                    <span class="section-eyebrow">YOUR PERSONAL WORKSPACE</span>
+                    <h1 id="welcomeTitle">Good evening.</h1>
+                    <p>Plan your work. Focus on what matters. Get things done.</p>
+                </div>
+
+                <button class="primary-button" id="addTaskTop">
+                    <i data-lucide="plus"></i>
+                    Add new task
+                </button>
+            </section>
+
+            <section class="stats-grid">
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span>Total tasks</span>
+                        <div class="stat-icon purple"><i data-lucide="layers"></i></div>
+                    </div>
+                    <strong id="totalTasks">0</strong>
+                    <small>All your tasks</small>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span>Completed</span>
+                        <div class="stat-icon green"><i data-lucide="check-circle-2"></i></div>
+                    </div>
+                    <strong id="completedTasks">0</strong>
+                    <small>Tasks finished</small>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span>Remaining</span>
+                        <div class="stat-icon orange"><i data-lucide="clock-3"></i></div>
+                    </div>
+                    <strong id="remainingTasks">0</strong>
+                    <small>Tasks to complete</small>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span>Productivity</span>
+                        <div class="stat-icon blue"><i data-lucide="trending-up"></i></div>
+                    </div>
+                    <strong id="progressText">0%</strong>
+                    <div class="mini-progress">
+                        <div id="progressFill"></div>
+                    </div>
+                    <small>Overall completion</small>
+                </article>
+
+            </section>
+
+            <section class="workspace-grid">
+
+                <div class="task-panel panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h2 id="taskHeading">My Tasks</h2>
+                            <p>Manage your everyday activities.</p>
+                        </div>
+
+                        <button class="outline-button" id="addTaskInline">
+                            <i data-lucide="plus"></i> New task
+                        </button>
+                    </div>
+
+                    <div class="task-toolbar">
+                        <div class="search-box">
+                            <i data-lucide="search"></i>
+                            <input id="searchInput" type="search" placeholder="Search tasks...">
+                        </div>
+
+                        <select id="priorityFilter" aria-label="Filter priority">
+                            <option value="all">All priorities</option>
+                            <option value="High">High priority</option>
+                            <option value="Medium">Medium priority</option>
+                            <option value="Low">Low priority</option>
+                        </select>
+
+                        <select id="sortFilter" aria-label="Sort tasks">
+                            <option value="newest">Newest</option>
+                            <option value="oldest">Oldest</option>
+                            <option value="deadline">Due date</option>
+                            <option value="priority">Priority</option>
+                        </select>
+                    </div>
+
+                    <div class="task-tabs">
+                        <button class="task-tab active" data-filter="all">
+                            All <span id="allCount">0</span>
+                        </button>
+                        <button class="task-tab" data-filter="pending">
+                            Pending <span id="pendingCount">0</span>
+                        </button>
+                        <button class="task-tab" data-filter="completed">
+                            Completed <span id="doneCount">0</span>
+                        </button>
+                    </div>
+
+                    <div id="taskList" class="task-list"></div>
+
+                    <div id="emptyState" class="empty-state">
+                        <div class="empty-icon"><i data-lucide="clipboard-list"></i></div>
+                        <h3>Nothing here yet</h3>
+                        <p>Your tasks will appear here when you create them.</p>
+                        <button class="primary-button" id="emptyAddButton">
+                            <i data-lucide="plus"></i> Create a task
+                        </button>
+                    </div>
+
+                </div>
+
+                <aside class="right-column">
+
+                    <div class="panel progress-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Daily progress</h3>
+                                <p>Your productivity overview.</p>
+                            </div>
+                            <i data-lucide="chart-no-axes-combined" class="heading-icon"></i>
+                        </div>
+
+                        <div class="progress-summary">
+                            <strong id="dailyProgress">0%</strong>
+                            <span>completed</span>
+                        </div>
+
+                        <div class="large-progress">
+                            <div id="dailyProgressFill"></div>
+                        </div>
+
+                        <div class="progress-legend">
+                            <span><i class="legend-dot green-dot"></i> Completed</span>
+                            <strong id="dailyCompleted">0</strong>
+                        </div>
+
+                        <div class="progress-legend">
+                            <span><i class="legend-dot purple-dot"></i> Remaining</span>
+                            <strong id="dailyRemaining">0</strong>
+                        </div>
+                    </div>
+
+                    <div class="panel deadlines-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Upcoming deadlines</h3>
+                                <p>What needs your attention.</p>
+                            </div>
+                            <button class="text-button" id="viewAllUpcoming">View all</button>
+                        </div>
+
+                        <div id="upcomingList">
+                            <p class="empty-small">No upcoming deadlines.</p>
+                        </div>
+                    </div>
+
+                    <div class="panel quick-panel">
+                        <h3>Quick actions</h3>
+
+                        <button class="quick-action" id="quickAdd">
+                            <span class="quick-action-icon purple"><i data-lucide="plus"></i></span>
+                            <span><strong>Create task</strong><small>Add a new activity</small></span>
+                            <i data-lucide="chevron-right"></i>
+                        </button>
+
+                        <button class="quick-action" id="quickSearch">
+                            <span class="quick-action-icon blue"><i data-lucide="search"></i></span>
+                            <span><strong>Find a task</strong><small>Search your workspace</small></span>
+                            <i data-lucide="chevron-right"></i>
+                        </button>
+
+                        <button class="quick-action" id="quickReminder">
+                            <span class="quick-action-icon green"><i data-lucide="bell-ring"></i></span>
+                            <span><strong>Enable reminders</strong><small>Allow browser notifications</small></span>
+                            <i data-lucide="chevron-right"></i>
+                        </button>
+                    </div>
+
+                </aside>
+
+            </section>
+
+            <footer class="footer">
+                <span>TaskFlow © 2026</span>
+                <span>Designed for better productivity.</span>
+            </footer>
+
+        </div>
+    </main>
+</div>
+
+<!-- TASK MODAL -->
+
+<div class="modal-overlay" id="taskModal">
+    <div class="modal">
+        <div class="modal-heading">
+            <div>
+                <span class="section-eyebrow">TASK MANAGEMENT</span>
+                <h2 id="modalTitle">Create a new task</h2>
+                <p>Fill in the details of your activity.</p>
+            </div>
+            <button class="close-modal" id="closeModal" aria-label="Close">×</button>
+        </div>
+
+        <form id="taskForm">
+            <label for="taskName">Task title</label>
+            <input id="taskName" type="text" maxlength="120" placeholder="Enter your task..." required>
+
+            <label for="taskDescription">Description <span>(optional)</span></label>
+            <textarea id="taskDescription" rows="3" placeholder="Add more details..."></textarea>
+
+            <div class="form-row">
+                <div>
+                    <label for="taskPriority">Priority</label>
+                    <select id="taskPriority">
+                        <option value="Medium">Medium</option>
+                        <option value="High">High</option>
+                        <option value="Low">Low</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="taskDeadline">Deadline</label>
+                    <input id="taskDeadline" type="datetime-local">
+                </div>
+            </div>
+
+            <label for="taskReminder">Reminder</label>
+            <select id="taskReminder">
+                <option value="none">No reminder</option>
+                <option value="0">At deadline</option>
+                <option value="5">5 minutes before</option>
+                <option value="15">15 minutes before</option>
+                <option value="30">30 minutes before</option>
+                <option value="60">1 hour before</option>
+                <option value="1440">1 day before</option>
+            </select>
+
+            <div class="modal-actions">
+                <button type="button" class="outline-button" id="cancelModal">Cancel</button>
+                <button type="submit" class="primary-button" id="saveTask">Create task</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- NOTIFICATION DRAWER -->
+
+<div class="notification-drawer" id="notificationDrawer">
+    <div class="drawer-heading">
+        <h3>Notifications</h3>
+        <button id="closeDrawer">×</button>
+    </div>
+    <div id="notificationList"></div>
+    <button class="clear-button" id="clearNotifications">Clear all notifications</button>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
